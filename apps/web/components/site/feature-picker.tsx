@@ -10,6 +10,7 @@ import {
   ThreadDemo,
   TopicsDemo,
 } from "./demos"
+import { Reveal } from "./reveal"
 import { Stage } from "./stage"
 
 const DEMOS: Record<FeatureId, ComponentType> = {
@@ -29,7 +30,7 @@ export function FeaturePicker() {
   return (
     <section className="cp-wrap">
       <div className="cp-chapter grid gap-x-15 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-        <div className="flex max-w-130 flex-col justify-between gap-10">
+        <Reveal className="flex max-w-130 flex-col justify-between gap-10">
           <h2 className="display-s">
             Everything your memory needs.{" "}
             <span className="soft">Nothing it doesn’t.</span>
@@ -69,15 +70,17 @@ export function FeaturePicker() {
               See every feature
             </Link>
           </div>
-        </div>
-        <Stage art={FEATURES[picked].art} className="min-h-90 md:min-h-150">
-          <div
-            key={picked}
-            className="w-full max-w-130 animate-in duration-150 fade-in"
-          >
-            <Demo />
-          </div>
-        </Stage>
+        </Reveal>
+        <Reveal className="grid">
+          <Stage art={FEATURES[picked].art} className="min-h-90 md:min-h-150">
+            <div
+              key={picked}
+              className="w-full max-w-130 animate-in duration-150 fade-in"
+            >
+              <Demo />
+            </div>
+          </Stage>
+        </Reveal>
       </div>
     </section>
   )

@@ -5,6 +5,7 @@ import { AlgorithmExplorer } from "@/components/site/algorithm-explorer"
 import { ReviewDemo } from "@/components/site/demos"
 import { FeaturePicker } from "@/components/site/feature-picker"
 import { MemoryField } from "@/components/site/memory-field"
+import { Reveal } from "@/components/site/reveal"
 import { algorithmSources } from "@/lib/algorithm-sources"
 import { highlightLine } from "@/lib/highlight-python"
 
@@ -13,6 +14,19 @@ vi.mock("@/lib/grain/engine", async (original) => ({
   ...(await original<typeof import("@/lib/grain/engine")>()),
   mount: () => () => {},
 }))
+
+let look: IntersectionObserverCallback = () => {}
+vi.stubGlobal(
+  "IntersectionObserver",
+  class {
+    observe = vi.fn()
+    unobserve = vi.fn()
+    disconnect = vi.fn()
+    constructor(callback: IntersectionObserverCallback) {
+      look = callback
+    }
+  }
+)
 
 describe("MemoryField", () => {
   const slider = () => screen.getByRole("slider")
@@ -48,6 +62,29 @@ describe("MemoryField", () => {
     fireEvent.click(screen.getByRole("button", { name: "Without review" }))
     expect(screen.queryByText("Day 26, reviewed")).not.toBeInTheDocument()
   })
+})
+
+it("Reveal hides only what is below the screen, and shows it once reached", () => {
+  render(
+    <>
+      <Reveal>On screen</Reveal>
+      <Reveal>Below</Reveal>
+    </>
+  )
+  const seen = (text: string, top: number, isIntersecting: boolean) =>
+    ({
+      target: screen.getByText(text),
+      isIntersecting,
+      boundingClientRect: { top },
+    }) as unknown as IntersectionObserverEntry
+  const observer = {} as IntersectionObserver
+
+  look([seen("On screen", 10, true), seen("Below", 5000, false)], observer)
+  expect(screen.getByText("On screen")).not.toHaveAttribute("data-reveal")
+  expect(screen.getByText("Below")).toHaveAttribute("data-reveal", "waiting")
+
+  look([seen("Below", 600, true)], observer)
+  expect(screen.getByText("Below")).toHaveAttribute("data-reveal", "shown")
 })
 
 it("ReviewDemo says what each rating leads to", async () => {

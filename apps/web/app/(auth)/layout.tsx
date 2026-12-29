@@ -30,7 +30,7 @@ export default function AuthLayout({
           Save once. Review smart. <span className="soft">Never forget.</span>
         </p>
         <div className="relative min-h-80 flex-1">
-          <Grain art="memory" />
+          <Grain art="memory" className="cp-draw" />
         </div>
       </aside>
     </div>

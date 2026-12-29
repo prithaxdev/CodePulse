@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Logo } from "@/components/brand/logo"
 import { Grain } from "./grain"
+import { Reveal } from "./reveal"
 
 /** The one dark band: the last line of every public page, and the footer. */
 export function Closing() {
@@ -10,10 +11,12 @@ export function Closing() {
         aria-labelledby="closing"
         className="cp-wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-8 pt-18 md:pt-25"
       >
-        <h2 id="closing" className="display-l max-w-[12em]">
-          You’re going to forget what you learned today.
-        </h2>
-        <div className="grid max-w-90 gap-6">
+        <Reveal>
+          <h2 id="closing" className="display-l max-w-[12em]">
+            You’re going to forget what you learned today.
+          </h2>
+        </Reveal>
+        <Reveal className="grid max-w-90 gap-6">
           <p className="body-l text-(--on-night-muted)">
             Unless you review it tomorrow. CodePulse makes sure you do.
           </p>
@@ -25,7 +28,7 @@ export function Closing() {
               Free forever for students. No credit card. No nonsense.
             </p>
           </div>
-        </div>
+        </Reveal>
       </section>
       <div className="relative mt-10 h-65 md:h-85">
         <Grain art="forgetting" />

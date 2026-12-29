@@ -52,7 +52,7 @@ export function MemoryField() {
         data-flip={position > STEPS * 0.56}
         style={{ "--at": `${(position / STEPS) * 100}%` } as CSSProperties}
       >
-        <Grain art={reviewed ? "memory" : "forgetting"} />
+        <Grain art={reviewed ? "memory" : "forgetting"} className="cp-draw" />
         <input
           className="cp-range"
           type="range"
@@ -64,11 +64,14 @@ export function MemoryField() {
           aria-label="Days since you saved the snippet"
           aria-valuetext={`Day ${day}: ${percent(kept)} remembered with SM-2, ${percent(lost)} without review`}
         />
-        <div className="cp-hand" />
-        <div className="cp-day label" aria-hidden="true">
+        <div className="cp-hand cp-enter-block [--i:4]" />
+        <div className="cp-day label cp-enter-block [--i:4]" aria-hidden="true">
           {label}
         </div>
-        <div className="fk-window cp-ride" aria-hidden="true">
+        <div
+          className="fk-window cp-ride cp-enter-block [--i:5]"
+          aria-hidden="true"
+        >
           <div className="fk-window-bar">
             <span>useEffect cleanup</span>
             <span className="fk-chip">TypeScript</span>

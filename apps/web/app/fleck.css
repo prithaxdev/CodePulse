@@ -368,6 +368,68 @@ html:has(.fk) body {
   margin-inline: auto;
   padding-inline: clamp(20px, 4vw, 56px);
 }
+/* The bar stays at the top. Its height never changes, so nothing jumps; */
+/* once the page moves under it, it gains a surface and a rule.          */
+.cp-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.25s var(--fk-ease),
+    border-color 0.25s var(--fk-ease);
+}
+.cp-bar[data-scrolled="true"] {
+  border-color: var(--line);
+  background: rgba(251, 250, 249, 0.92);
+  backdrop-filter: blur(12px);
+}
+/* Jumps and Tab stops land clear of the bar */
+html:has(.cp-bar) { scroll-padding-top: 77px; }
+
+/* ─── Motion ────────────────────────────────────────────────────── */
+/* Every hidden state lives in here, so with reduced motion, no script or */
+/* on paper, the page is simply there.                                    */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Only for links within the page: see smooth-jumps.ts */
+  html[data-jumping] { scroll-behavior: smooth; }
+
+  /* Opening a page: text first, one step after another, then the big block */
+  .cp-enter {
+    animation: cp-enter 0.3s ease-out calc(var(--i, 0) * 0.1s) backwards;
+  }
+  .cp-enter-block {
+    animation: cp-enter-block 0.45s var(--fk-ease) calc(var(--i, 0) * 0.1s)
+      backwards;
+  }
+  /* Time runs left to right, so the memory curve is drawn that way. The */
+  /* engine sets data-painted: until then there is nothing to uncover.   */
+  .cp-draw[data-painted] {
+    animation: cp-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  }
+
+  /* Further down: each block fades up as it's reached (reveal.tsx) */
+  [data-reveal="waiting"] {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  [data-reveal="shown"] {
+    transition:
+      opacity 0.45s var(--fk-ease) calc(var(--i, 0) * 0.1s),
+      translate 0.45s var(--fk-ease) calc(var(--i, 0) * 0.1s);
+  }
+}
+@keyframes cp-enter {
+  from { opacity: 0; translate: 0 12px; filter: blur(4px); }
+}
+@keyframes cp-enter-block {
+  from { opacity: 0; translate: 0 12px; }
+}
+@keyframes cp-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
 /* A chapter: a rule, 84px in, 100px out */
 .cp-chapter {
   padding-block: 84px 100px;
@@ -491,6 +553,7 @@ html:has(.fk) body {
 }
 
 @media (width < 48rem) {
+  html:has(.cp-bar) { scroll-padding-top: 61px; }
   .fk .display-l { font-size: 44px; }
   .fk .display-m { font-size: 40px; }
   .fk .display-s { font-size: 34px; }

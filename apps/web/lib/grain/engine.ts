@@ -123,7 +123,8 @@ export function paint(
 
 /**
  * Paint once the canvas is about to scroll into view, and again whenever its
- * box changes size. Returns a cleanup function.
+ * box changes size. The first paint sets `data-painted`, for CSS to animate
+ * from. Returns a cleanup function.
  */
 export function mount(
   canvas: HTMLCanvasElement,
@@ -136,6 +137,7 @@ export function mount(
     if (size === painted) return
     painted = size
     paint(canvas, field, options)
+    canvas.dataset.painted = ""
   }
 
   const resize = new ResizeObserver(draw)

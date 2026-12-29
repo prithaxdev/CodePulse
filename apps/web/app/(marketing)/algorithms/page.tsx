@@ -20,12 +20,12 @@ export default async function AlgorithmsPage({
   return (
     <main className="cp-wrap">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-7 pt-[clamp(40px,5vw,72px)] pb-14">
-        <h1 className="display-m">
+        <h1 className="display-m cp-enter">
           Built from scratch.
           <br />
           <span className="soft">No black boxes.</span>
         </h1>
-        <p className="body-l muted max-w-[430px]">
+        <p className="body-l muted cp-enter max-w-[430px] [--i:1]">
           Eight algorithms in plain Python: no scikit-learn, no NLTK, no numpy,
           no pre-trained models. Pick one to read the code that runs it.
         </p>

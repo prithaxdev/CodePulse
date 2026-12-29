@@ -29,13 +29,16 @@ export function AlgorithmExplorer({
     // On a phone the code sits below the list: bring it up, or the tap
     // seems to do nothing.
     const top = panel.current?.getBoundingClientRect().top ?? 0
-    if (top > window.innerHeight * 0.75) panel.current?.scrollIntoView()
+    if (top > window.innerHeight * 0.75) {
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches
+      panel.current?.scrollIntoView({ behavior: still ? "auto" : "smooth" })
+    }
   }
 
   return (
     <section
       aria-label="The code"
-      className="grid items-start gap-x-15 gap-y-10 pb-18 md:pb-25 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
+      className="cp-enter-block grid items-start gap-x-15 gap-y-10 pb-18 [--i:2] md:pb-25 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
     >
       <div>
         <ul>
