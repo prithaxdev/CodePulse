@@ -122,16 +122,16 @@ export function SidebarNav({ isCollapsed = false, onClose }: SidebarNavProps) {
             <Image
               src="/codepulse-dark.svg"
               alt="CodePulse"
-              width={100}
-              height={32}
+              width={123}
+              height={20}
               className="hidden dark:block"
               priority
             />
             <Image
               src="/codepulse-light.svg"
               alt="CodePulse"
-              width={100}
-              height={32}
+              width={123}
+              height={20}
               className="block dark:hidden"
               priority
             />

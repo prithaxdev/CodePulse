@@ -1,0 +1,578 @@
+/* ─── Fleck ─────────────────────────────────────────────────────── */
+/* The design system behind the public pages: warm paper, near-black  */
+/* ink, one weight of type, and colour that arrives only as grain.    */
+/* Everything is scoped to `.fk`, so the signed-in app keeps its own  */
+/* theme. Imported into the components layer, so utilities still win. */
+
+.fk {
+  --paper: #fbfaf9;
+  --panel: #f6f5f3;
+  --raised: #ffffff;
+  --stone: #eae8e5;
+  --ink: #111111;
+  --ink-soft: #5e5c5a;
+  --ink-muted: rgba(17, 17, 17, 0.6);
+  --line: rgba(17, 17, 17, 0.08);
+  --line-list: rgba(17, 17, 17, 0.12);
+  --line-control: #8b8885;
+  --action: #111111;
+  --action-hover: #272625;
+  --on-action: #ffffff;
+  --quiet: rgba(17, 17, 17, 0.08);
+  --quiet-hover: rgba(17, 17, 17, 0.12);
+  --focus: #2a6ccb;
+  --focus-night: #accbf8;
+  --night: #111111;
+  --on-night: #fbfaf9;
+  --on-night-muted: rgba(255, 255, 255, 0.6);
+  --butter: #fff7a8;
+  --mint: #b7efb2;
+  --deep-violet: #7a20a6;
+  --deep-emerald: #026a56;
+  --deep-orange: #aa3100;
+  --deep-indigo: #333170;
+  --recall-full: #1f9b78;
+  --recall-lost: #ef8f72;
+  --shadow-lift:
+    0 1px 2px 0 rgba(17, 17, 17, 0.04), 0 4px 8px 0 rgba(17, 17, 17, 0.04),
+    0 0 1px 0 rgba(17, 17, 17, 0.04), 0 0 1px 0 rgba(17, 17, 17, 0.04);
+  --shadow-press-light:
+    inset 0 1px 1px rgba(255, 255, 255, 0.2),
+    inset 0 6px 12px rgba(255, 255, 255, 0.2);
+  --fk-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-brand: var(--font-host-grotesk), Arial, sans-serif;
+  --font-ui: var(--font-source-sans), "Segoe UI", sans-serif;
+  --font-code: var(--font-dm-mono), ui-monospace, monospace;
+
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-brand);
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* The app is dark by default; a page wearing Fleck is always light. */
+html:has(.fk) {
+  color-scheme: light;
+  background: #fbfaf9;
+}
+html:has(.fk) body {
+  background: #fbfaf9;
+}
+
+.fk :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.fk-night :focus-visible {
+  outline-color: var(--focus-night);
+}
+
+/* ─── Type ──────────────────────────────────────────────────────── */
+.fk .display-l,
+.fk .display-m,
+.fk .display-s,
+.fk .heading-l,
+.fk .heading-m,
+.fk .title-l,
+.fk .title-m,
+.fk .title-s,
+.fk .body-l,
+.fk .body-m,
+.fk .body-s {
+  font-family: var(--font-brand);
+  font-weight: 400;
+}
+.fk .display-l { font-size: 64px; line-height: 1; letter-spacing: -0.05em; }
+.fk .display-m { font-size: 56px; line-height: 1; letter-spacing: -0.05em; }
+.fk .display-s { font-size: 44px; line-height: 1.1; letter-spacing: -0.04em; }
+.fk .heading-l { font-size: 36px; line-height: 1.1; letter-spacing: -0.03em; }
+.fk .heading-m { font-size: 32px; line-height: 1.2; letter-spacing: -0.03em; }
+.fk .title-l { font-size: 24px; line-height: 1.3; letter-spacing: -0.02em; }
+.fk .title-m { font-size: 20px; line-height: 1.3; letter-spacing: -0.02em; }
+.fk .title-s { font-size: 18px; line-height: 1.3; letter-spacing: 0; }
+.fk .body-l { font-size: 18px; line-height: 1.3; letter-spacing: 0; }
+.fk .body-m { font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; }
+.fk .body-s { font-size: 14px; line-height: 1.4; letter-spacing: 0; }
+.fk .label {
+  font: 500 14px/1 var(--font-brand);
+  letter-spacing: 0;
+}
+.fk .code-s {
+  font: 400 12px/18px var(--font-code);
+  letter-spacing: 0;
+}
+.fk .soft { color: var(--ink-soft); }
+.fk .muted { color: var(--ink-muted); }
+
+/* ─── Button and link ───────────────────────────────────────────── */
+.fk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--quiet);
+  color: var(--ink);
+  font: 500 14px/1 var(--font-brand);
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s var(--fk-ease),
+    box-shadow 0.25s var(--fk-ease),
+    scale 0.15s ease-out;
+}
+.fk-btn:hover { background: var(--quiet-hover); }
+.fk-btn:not(:disabled):active { background: rgba(17, 17, 17, 0.16); scale: 0.96; }
+.fk-btn--primary { background: var(--action); color: var(--on-action); }
+.fk-btn--primary:hover {
+  background: var(--action-hover);
+  box-shadow: var(--shadow-press-light);
+}
+.fk-btn--primary:not(:disabled):active { background: #000000; box-shadow: none; }
+.fk-btn--paper { background: var(--on-night); }
+.fk-btn--paper:hover { background: #ffffff; }
+.fk-btn--paper:not(:disabled):active { background: var(--stone); }
+
+/* A chevron that slides 3px */
+.fk-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ink);
+  font: 500 14px/1 var(--font-brand);
+}
+.fk-link::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+  transform: rotate(45deg);
+  transition: translate 0.25s var(--fk-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fk-link:hover::after { translate: 3px 0; }
+}
+
+/* ─── Navigation ────────────────────────────────────────────────── */
+.fk-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+}
+.fk-nav a:not(.fk-btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 500 14px/1 var(--font-brand);
+  letter-spacing: 0;
+}
+.fk-nav a:not(.fk-btn):hover { color: var(--ink-soft); }
+.fk-nav a[aria-current="page"] { box-shadow: inset 0 -1.5px 0 var(--ink); }
+
+/* ─── Stage: a grain field holding a product window ─────────────── */
+.fk-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(20px, 5%, 72px);
+  border-radius: 16px;
+}
+.fk-stage-grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.fk-window {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--raised);
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.04px;
+  text-align: left;
+}
+.fk-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(239, 238, 230, 0.3);
+  font-size: 13px;
+  font-weight: 500;
+}
+.fk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 10px 16px;
+}
+.fk-row + .fk-row { border-top: 1px solid var(--line); }
+.fk-row strong { font-weight: 500; }
+.fk-row small { display: block; color: var(--ink-soft); font-size: 13px; }
+.fk-row.is-selected { background: var(--panel); }
+.fk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: 500 13px/19.5px var(--font-ui);
+  letter-spacing: -0.04px;
+  white-space: nowrap;
+}
+.fk-chip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  rotate: 45deg;
+  background: var(--chip);
+}
+.fk-meter {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--stone);
+}
+.fk-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--meter, var(--recall-full));
+}
+.fk-field {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 4px 18px;
+  border-radius: 12px;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--line-control);
+  font: 400 16px/1.3 var(--font-brand);
+}
+
+/* ─── Code ──────────────────────────────────────────────────────── */
+.fk-code {
+  overflow-x: auto;
+  padding: 16px;
+  color: var(--ink);
+  font: 400 13px/21px var(--font-code);
+  letter-spacing: 0;
+  tab-size: 4;
+  white-space: pre;
+}
+.fk-code--s { font-size: 12px; line-height: 19px; }
+.fk-code .k { color: var(--deep-violet); }
+.fk-code .s { color: var(--deep-emerald); }
+.fk-code .n { color: var(--deep-orange); }
+.fk-code .f { color: var(--deep-indigo); }
+.fk-code .c { color: var(--ink-soft); }
+
+/* ─── Section heading, tabs, rating ─────────────────────────────── */
+.fk-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 40px;
+}
+.fk-head h2 { max-width: 11.5em; }
+
+/* Two tabs of equal width, so the white tile only ever moves by its own */
+/* width: one transform, which turns around mid-slide if you change your */
+/* mind. Timing from https://microinteractions.dev/tab-indicator/        */
+.fk-tabs {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--panel);
+}
+.fk-tabs::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 8px;
+  background: var(--raised);
+  box-shadow: var(--shadow-lift);
+  transition: transform 0.25s var(--fk-ease);
+}
+.fk-tabs[data-second="true"]::before { transform: translateX(100%); }
+.fk-tabs button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  color: var(--ink-soft);
+  font: 500 14px/1 var(--font-brand);
+  letter-spacing: 0;
+}
+.fk-tabs button:hover,
+.fk-tabs button[aria-pressed="true"] { color: var(--ink); }
+
+.fk-rate {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.fk-rate button {
+  display: grid;
+  gap: 2px;
+  min-height: 56px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--panel);
+  font: 500 14px/20px var(--font-ui);
+  transition:
+    background-color 0.25s var(--fk-ease),
+    scale 0.15s ease-out;
+}
+.fk-rate button small { color: var(--ink-soft); font-size: 13px; font-weight: 400; }
+.fk-rate button:hover { background: var(--stone); }
+.fk-rate button:active { scale: 0.96; }
+.fk-rate button[aria-pressed="true"] {
+  background: var(--tone);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.fk-rate button[aria-pressed="true"] small { color: var(--ink); }
+
+/* ─── CodePulse pages ───────────────────────────────────────────── */
+.cp-wrap {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+/* The bar stays at the top. Its height never changes, so nothing jumps; */
+/* once the page moves under it, it gains a surface and a rule.          */
+.cp-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.25s var(--fk-ease),
+    border-color 0.25s var(--fk-ease);
+}
+.cp-bar[data-scrolled="true"] {
+  border-color: var(--line);
+  background: rgba(251, 250, 249, 0.92);
+  backdrop-filter: blur(12px);
+}
+/* Jumps and Tab stops land clear of the bar */
+html:has(.cp-bar) { scroll-padding-top: 77px; }
+
+/* ─── Motion ────────────────────────────────────────────────────── */
+/* Every hidden state lives in here, so with reduced motion, no script or */
+/* on paper, the page is simply there.                                    */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Only for links within the page: see smooth-jumps.ts */
+  html[data-jumping] { scroll-behavior: smooth; }
+
+  /* Opening a page: text first, one step after another, then the big block */
+  .cp-enter {
+    animation: cp-enter 0.3s ease-out calc(var(--i, 0) * 0.1s) backwards;
+  }
+  .cp-enter-block {
+    animation: cp-enter-block 0.45s var(--fk-ease) calc(var(--i, 0) * 0.1s)
+      backwards;
+  }
+  /* Time runs left to right, so the memory curve is drawn that way. The */
+  /* engine sets data-painted: until then there is nothing to uncover.   */
+  .cp-draw[data-painted] {
+    animation: cp-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  }
+
+  /* Further down: each block fades up as it's reached (reveal.tsx) */
+  [data-reveal="waiting"] {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  [data-reveal="shown"] {
+    transition:
+      opacity 0.45s var(--fk-ease) calc(var(--i, 0) * 0.1s),
+      translate 0.45s var(--fk-ease) calc(var(--i, 0) * 0.1s);
+  }
+}
+@keyframes cp-enter {
+  from { opacity: 0; translate: 0 12px; filter: blur(4px); }
+}
+@keyframes cp-enter-block {
+  from { opacity: 0; translate: 0 12px; }
+}
+@keyframes cp-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* A chapter: a rule, 84px in, 100px out */
+.cp-chapter {
+  padding-block: 84px 100px;
+  border-top: 1px solid var(--line);
+}
+
+/* The memory field. The label and card answer the slider with no easing, */
+/* so nothing trails the pointer: https://microinteractions.dev/edge-aware-tooltip/ */
+.cp-field { position: relative; height: 500px; }
+.cp-field :is(.cp-hand, .cp-day, .cp-ride) { transition: none; }
+.cp-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.cp-range::-webkit-slider-thumb { width: 2px; height: 500px; appearance: none; }
+.cp-range::-moz-range-thumb { width: 2px; height: 500px; border: 0; }
+.cp-hand {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--at);
+  width: 1.5px;
+  margin-left: -0.75px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.cp-range:focus-visible ~ .cp-hand {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--focus);
+}
+.cp-day {
+  position: absolute;
+  top: 0;
+  left: var(--at);
+  padding: 8px 10px;
+  border-radius: 0 8px 8px 0;
+  background: var(--ink);
+  color: var(--on-action);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.cp-ride {
+  position: absolute;
+  bottom: 20px;
+  left: var(--at);
+  width: min(320px, 74vw);
+  transform: translateX(16px);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+/* Past the middle, both hang off the left of the hand instead */
+.cp-field[data-flip="true"] .cp-day {
+  border-radius: 8px 0 0 8px;
+  transform: translateX(-100%);
+}
+.cp-field[data-flip="true"] .cp-ride { transform: translateX(calc(-100% - 16px)); }
+.cp-axis { position: relative; height: 40px; }
+.cp-axis span { position: absolute; top: 12px; }
+
+.cp-plates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 40px 20px;
+}
+.cp-plate { display: flex; flex-direction: column; gap: 6px; }
+.cp-plate-art {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--panel);
+  transition: background-color 0.25s var(--fk-ease);
+}
+.cp-plate:hover .cp-plate-art { background: var(--stone); }
+
+/* A list whose chosen item explains itself */
+.cp-pick {
+  display: block;
+  width: 100%;
+  padding-block: 20px;
+  color: var(--ink-soft);
+  text-align: left;
+  transition: color 0.25s var(--fk-ease);
+}
+.cp-pick:hover,
+.cp-pick:is([aria-expanded="true"], [aria-pressed="true"]) { color: var(--ink); }
+
+/* Height and text timing from https://microinteractions.dev/faq-panel/ */
+.cp-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  padding-bottom: 12px;
+  transition: grid-template-rows 0.3s cubic-bezier(0.64, 0, 0.2, 1);
+}
+.cp-answer > div { overflow: hidden; }
+.cp-answer p {
+  padding-bottom: 8px;
+  opacity: 0;
+  transition: opacity 0.14s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.cp-answer[data-open="true"] { grid-template-rows: 1fr; }
+.cp-answer[data-open="true"] p {
+  opacity: 1;
+  transition: opacity 0.21s var(--fk-ease) 0.09s;
+}
+
+/* Clerk's first step repeats the page's heading and, when signing in, offers */
+/* a username that only leads back to Google. Later steps need both, so hide  */
+/* them on the first only. Clerk's styles are unlayered, hence !important.    */
+:is(.cl-signIn-start, .cl-signUp-start)
+  :is(.cl-header, .cl-dividerRow, .cl-form) {
+  display: none !important;
+}
+
+@media (width < 48rem) {
+  html:has(.cp-bar) { scroll-padding-top: 61px; }
+  .fk .display-l { font-size: 44px; }
+  .fk .display-m { font-size: 40px; }
+  .fk .display-s { font-size: 34px; }
+  .fk .heading-l { font-size: 30px; }
+  .fk .heading-m { font-size: 25px; line-height: 1.25; }
+  .fk-code { font-size: 12px; line-height: 19px; }
+  .fk-stage { padding: 24px 20px; }
+  .cp-chapter { padding-block: 64px 72px; }
+  .cp-field { height: 540px; }
+  /* No room to ride along: the card stays put and only its numbers move */
+  .cp-ride,
+  .cp-field[data-flip="true"] .cp-ride {
+    right: 20px;
+    left: 20px;
+    width: auto;
+    transform: none;
+  }
+  .cp-plates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 12px;
+  }
+}

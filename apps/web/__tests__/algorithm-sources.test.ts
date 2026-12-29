@@ -3,11 +3,10 @@ import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import {
   ALLOWED_IMPORTS,
-  API_TEST_COUNT,
   algorithmSources,
 } from "@/lib/algorithm-sources"
 
-// The landing page claims to show the real algorithm code. These checks keep
+// The Algorithms page claims to show the real algorithm code. These checks keep
 // that claim true; they need the API app next to this one, so they skip in a
 // web-only checkout.
 const apiDir = path.resolve(process.cwd(), "../api")
@@ -18,7 +17,7 @@ const read = (file: string) =>
   readFileSync(path.join(algorithmsDir, file), "utf8")
 const isElision = (line: string) => line.trim() === "" || line.trim() === "# …"
 
-describe.skipIf(!hasApi)("landing algorithm excerpts", () => {
+describe.skipIf(!hasApi)("algorithm excerpts", () => {
   it.each(algorithmSources.map((s) => [s.file, s] as const))(
     "%s excerpt is copied verbatim from the source",
     (_, source) => {
@@ -58,20 +57,5 @@ describe.skipIf(!hasApi)("landing algorithm excerpts", () => {
         .map((mod) => `${file}: ${mod}`)
     )
     expect(thirdParty).toEqual([])
-  })
-
-  it("the API test count on the page is current", () => {
-    const testsDir = path.join(apiDir, "tests")
-    const count = readdirSync(testsDir)
-      .filter((f) => f.startsWith("test_") && f.endsWith(".py"))
-      .reduce(
-        (sum, file) =>
-          sum +
-          (readFileSync(path.join(testsDir, file), "utf8").match(
-            /^\s*(?:async\s+)?def test_/gm
-          )?.length ?? 0),
-        0
-      )
-    expect(count).toBe(API_TEST_COUNT)
   })
 })

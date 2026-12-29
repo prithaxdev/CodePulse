@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./fleck.css" layer(components);
 
 @custom-variant dark (&:is(.dark *));
 
@@ -152,18 +153,6 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-/* ─── Hairline figures ──────────────────────────────────────────── */
-/* @lucasmarkes/hairline draws with these five tokens. The plate must */
-/* match the surface a figure sits on, and every landing figure sits  */
-/* on a card. What a figure lights up wears the brand emerald.        */
-.hairline {
-  --hairline-plate: var(--card);
-  --hairline-hi: var(--primary);
-  --hairline-edge: var(--muted-foreground);
-  --hairline-mid: color-mix(in oklab, var(--muted-foreground) 55%, var(--card));
-  --hairline-lo: color-mix(in oklab, var(--foreground) 10%, var(--card));
 }
 
 @media (prefers-reduced-motion: reduce) {
