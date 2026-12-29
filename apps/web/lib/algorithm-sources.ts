@@ -1,16 +1,26 @@
 /**
- * Excerpts of the algorithm engine shown on the landing page's
- * "Built from scratch" section.
+ * Excerpts of the algorithm engine shown on the public Algorithms page.
  *
  * Every non-blank line is copied verbatim from apps/api/app/algorithms
  * (docstrings and setup lines are left out; `# …` marks the cut).
- * `__tests__/algorithm-sources.test.ts` checks the excerpts, line counts,
- * test count and import claim against the Python source, so the page
- * can't drift from the code it claims to show.
+ * `__tests__/algorithm-sources.test.ts` checks the excerpts, line counts and
+ * import claim against the Python source, so the page can't drift from the
+ * code it claims to show.
  */
 
+type AlgorithmId =
+  | "sm2"
+  | "tfidf"
+  | "similarity"
+  | "clustering"
+  | "duplicate"
+  | "summarizer"
+  | "graph"
+  | "language"
+
 export interface AlgorithmSource {
-  id: string
+  /** Also the name of its drawing in lib/grain/art.ts. */
+  id: AlgorithmId
   file: string
   name: string
   purpose: string
@@ -20,9 +30,6 @@ export interface AlgorithmSource {
 }
 
 export const ALGORITHM_DIR = "apps/api/app/algorithms"
-
-/** Test functions across apps/api/tests. */
-export const API_TEST_COUNT = 230
 
 /** Modules the algorithm files may import: the standard library plus each other. */
 export const ALLOWED_IMPORTS = ["math", "random", "re", "typing", "collections"]
@@ -290,8 +297,3 @@ def similarity_ratio(str_a: str, str_b: str) -> float:
     confidence = round(best_score / max_possible, 4) if max_possible > 0 else 0.0`,
   },
 ]
-
-export const totalAlgorithmLines = algorithmSources.reduce(
-  (sum, source) => sum + source.lines,
-  0
-)
