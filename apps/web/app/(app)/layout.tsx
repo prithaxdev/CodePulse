@@ -110,15 +110,15 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <Image
             src="/codepulse-dark.svg"
             alt="CodePulse"
-            width={100}
-            height={32}
+            width={123}
+            height={20}
             className="hidden dark:block"
           />
           <Image
             src="/codepulse-light.svg"
             alt="CodePulse"
-            width={100}
-            height={32}
+            width={123}
+            height={20}
             className="block dark:hidden"
           />
           <div className="flex-1" />
